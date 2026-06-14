@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roldley Vision X — The Autonomous Creation Computer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #050510;
+            --bg-secondary: #0a0a1a;
+            --bg-tertiary: #0f0f24;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a78bfa;
+            --accent-4: #c4b5fd;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            --gradient-1: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            --gradient-2: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
+            --gradient-3: linear-gradient(135deg, #06b6d4, #3b82f6, #6366f1);
+            --gradient-hero: linear-gradient(135deg, #6366f1 0%, #8b5cf6 25%, #a78bfa 50%, #06b6d4 75%, #3b82f6 100%);
+            --shadow-glow: 0 0 60px rgba(99, 102, 241, 0.15);
+            --shadow-glow-sm: 0 0 30px rgba(99, 102, 241, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-2xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+
+        /* ===== ANNOUNCEMENT BAR ===== */
+        .announcement-bar {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa, #06b6d4, #6366f1);
+            background-size: 200% 100%;
+            animation: shimmerBar 8s ease infinite;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1001;
+        }
+
+        @keyframes shimmerBar {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .announcement-bar p {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: white;
+            letter-spacing: 0.02em;
+        }
+
+        .announcement-bar p span {
+            font-weight: 700;
+        }
+
+        .announcement-btn {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+        }
+
+        .announcement-btn.outline {
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            background: transparent;
+        }
+
+        .announcement-btn.outline:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .announcement-btn.filled {
+            background: white;
+            color: #6366f1;
+            border: none;
+        }
+
+        .announcement-btn.filled:hover {
+            background: rgba(255,255,255,0.9);
+            transform: scale(1.02);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.8);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 48px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+
+        .logo-tagline {
+            font-size: 0.6rem;
+            color: var(--text-tertiary);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 12px;
+            padding-left: 12px;
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background: var(--glass-hover);
+        }
+
+        .nav-item .chevron {
+            font-size: 0.6rem;
+            transition: transform 0.2s;
+        }
+
+        .nav-item:hover .chevron {
+            transform: rotate(180deg);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 220px;
+            background: rgba(15, 15, 36, 0.95);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--shadow-glow-sm);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .dropdown a:hover {
+            color: white;
+            background: var(--glass-hover);
+        }
+
+        .dropdown a .iconify {
+            font-size: 1rem;
+            color: var(--accent-2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-btn.ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .header-btn.ghost:hover {
+            color: white;
+            background: var(--glass-hover);
+        }
+
+        .header-btn.glass {
+            background: var(--glass-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .header-btn.glass:hover {
+            color: white;
+            background: var(--glass-hover);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .header-btn.accent {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .header-btn.accent:hover {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .header-btn.buy {
+            background: white;
+            color: #0a0a1a;
+            font-weight: 600;
+        }
+
+        .header-btn.buy:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateY(-1px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+
+        .hero-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.5), transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .hero-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%);
+            bottom: -10%;
+            right: -5%;
+            animation-delay: -7s;
+        }
+
+        .hero-orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6,182,212,0.3), transparent 70%);
+            top: 30%;
+            right: 20%;
+            animation-delay: -14s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(10px, 30px) scale(1.02); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent-3);
+            margin-bottom: 32px;
+            backdrop-filter: blur(20px);
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-hero);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px auto 36px;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            padding: 6px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px);
+        }
+
+        .flow-arrow {
+            color: var(--accent-2);
+            font-size: 0.8rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 64px;
+        }
+
+        .cta-btn {
+            padding: 14px 32px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .cta-btn.primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-btn.primary:hover {
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.secondary {
+            background: var(--glass-bg);
+            color: white;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--glass-hover);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .laptop-frame {
+            position: relative;
+            background: linear-gradient(180deg, rgba(20,20,50,0.9), rgba(10,10,30,0.95));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px 16px 4px 4px;
+            padding: 24px 24px 16px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 80px rgba(99,102,241,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+            backdrop-filter: blur(40px);
+        }
+
+        .laptop-notch {
+            width: 120px;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 3px;
+            margin: 0 auto 16px;
+        }
+
+        .laptop-screen {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #0a0a1a, #0f0f2a);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen-content {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            padding: 16px;
+        }
+
+        .screen-panel {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen-panel-label {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-3);
+            margin-bottom: 8px;
+        }
+
+        .screen-line {
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            margin-bottom: 4px;
+        }
+
+        .screen-line.short { width: 60%; }
+        .screen-line.medium { width: 80%; }
+        .screen-line.accent { background: rgba(99,102,241,0.3); }
+
+        .screen-code {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.4rem;
+            color: rgba(255,255,255,0.3);
+            line-height: 1.6;
+        }
+
+        .screen-code .keyword { color: rgba(139,92,246,0.7); }
+        .screen-code .function { color: rgba(6,182,212,0.7); }
+        .screen-code .string { color: rgba(16,185,129,0.7); }
+
+        .screen-bar {
+            height: 16px;
+            background: rgba(99,102,241,0.15);
+            border-radius: 3px;
+            margin-bottom: 4px;
+        }
+
+        .screen-bar:nth-child(3) { width: 70%; background: rgba(6,182,212,0.15); }
+        .screen-bar:nth-child(4) { width: 50%; background: rgba(16,185,129,0.15); }
+
+        .screen-status {
+            display: flex;
+            gap: 4px;
+            margin-top: auto;
+        }
+
+        .status-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+
+        .status-dot.green { background: #10b981; }
+        .status-dot.blue { background: #3b82f6; }
+        .status-dot.purple { background: #8b5cf6; }
+
+        .screen-deploy {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: auto;
+        }
+
+        .deploy-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .deploy-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+        .deploy-text {
+            font-size: 0.35rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .laptop-base {
+            width: 110%;
+            margin-left: -5%;
+            height: 12px;
+            background: linear-gradient(180deg, rgba(30,30,60,0.9), rgba(15,15,40,0.95));
+            border-radius: 0 0 12px 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-top: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .floating-ai {
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px;
+            padding: 12px 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(99,102,241,0.15);
+            animation: floatAI 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAI {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-ai-label {
+            font-size: 0.6rem;
+            color: var(--accent-3);
+            margin-bottom: 4px;
+        }
+
+        .floating-ai-text {
+            font-size: 0.55rem;
+            color: white;
+        }
+
+        .floating-deploy {
+            position: absolute;
+            bottom: 40px;
+            left: -30px;
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 16px;
+            padding: 12px 16px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(16,185,129,0.15);
+            animation: floatAI 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+
+        .floating-deploy-label {
+            font-size: 0.6rem;
+            color: var(--accent-emerald);
+            margin-bottom: 4px;
+        }
+
+        .floating-deploy-text {
+            font-size: 0.55rem;
+            color: white;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section {
+            padding: 120px 48px;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        /* ===== SECTION 1: MEET VISION X ===== */
+        .vision-x {
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary), var(--bg-primary));
+        }
+
+        .vision-x-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            margin-top: 64px;
+        }
+
+        .vision-x-visual {
+            position: relative;
+        }
+
+        .vision-x-laptop {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(139,92,246,0.05));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-x-laptop::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.1), transparent 60%);
+        }
+
+        .laptop-3d {
+            font-size: 6rem;
+            opacity: 0.6;
+        }
+
+        .capability-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .capability-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .capability-item:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.2);
+            transform: translateX(4px);
+        }
+
+        .capability-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .capability-icon.purple { background: rgba(99,102,241,0.15); color: var(--accent-1); }
+        .capability-icon.cyan { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+        .capability-icon.emerald { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
+        .capability-icon.blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+        .capability-icon.rose { background: rgba(244,63,94,0.15); color: var(--accent-rose); }
+        .capability-icon.amber { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+
+        .capability-text h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .capability-text p {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== SECTION 2: DREAM-TO-APP ===== */
+        .dream-to-app {
+            background: var(--bg-primary);
+        }
+
+        .dream-demo {
+            margin-top: 64px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .dream-demo-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .demo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .demo-dot.red { background: #f43f5e; }
+        .demo-dot.yellow { background: #f59e0b; }
+        .demo-dot.green { background: #10b981; }
+
+        .demo-title {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            margin-left: 8px;
+        }
+
+        .dream-demo-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 400px;
+        }
+
+        .dream-input {
+            padding: 32px;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .dream-input-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-3);
+            margin-bottom: 16px;
+        }
+
+        .dream-prompt-box {
+            background: rgba(99,102,241,0.05);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .dream-prompt-text {
+            font-size: 1rem;
+            color: white;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .dream-prompt-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--accent-1);
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .dream-output {
+            padding: 32px;
+        }
+
+        .dream-output-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-emerald);
+            margin-bottom: 16px;
+        }
+
+        .dream-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dream-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(16,185,129,0.05);
+            border: 1px solid rgba(16,185,129,0.1);
+            border-radius: var(--radius-sm);
+            opacity: 0;
+            transform: translateX(-10px);
+            animation: stepIn 0.5s forwards;
+        }
+
+        .dream-step:nth-child(1) { animation-delay: 0.5s; }
+        .dream-step:nth-child(2) { animation-delay: 1s; }
+        .dream-step:nth-child(3) { animation-delay: 1.5s; }
+        .dream-step:nth-child(4) { animation-delay: 2s; }
+        .dream-step:nth-child(5) { animation-delay: 2.5s; }
+        .dream-step:nth-child(6) { animation-delay: 3s; }
+
+        @keyframes stepIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .dream-step .check {
+            color: var(--accent-emerald);
+            font-size: 1rem;
+        }
+
+        .dream-step span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== SECTION 3: ROLDLEY OS ===== */
+        .roldley-os {
+            background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+        }
+
+        .os-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .os-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .os-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .os-card:hover::before {
+            opacity: 1;
+        }
+
+        .os-card:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.15);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow-sm);
+        }
+
+        .os-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .os-card-icon.g1 { background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2)); color: var(--accent-3); }
+        .os-card-icon.g2 { background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(59,130,246,0.2)); color: var(--accent-cyan); }
+        .os-card-icon.g3 { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(6,182,212,0.2)); color: var(--accent-emerald); }
+        .os-card-icon.g4 { background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(245,158,11,0.2)); color: var(--accent-rose); }
+        .os-card-icon.g5 { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(244,63,94,0.2)); color: var(--accent-amber); }
+        .os-card-icon.g6 { background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(99,102,241,0.2)); color: var(--accent-blue); }
+
+        .os-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .os-card p {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            line-height: 1.6;
+        }
+
+        /* ===== SECTION 4: DESIGNED FOR BUILDERS ===== */
+        .builders {
+            background: var(--bg-primary);
+        }
+
+        .builders-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .builder-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .builder-card:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.15);
+            transform: translateY(-4px);
+        }
+
+        .builder-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 16px;
+            background: rgba(99,102,241,0.1);
+        }
+
+        .builder-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .builder-card p {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        /* ===== SECTION 5: PERFORMANCE ===== */
+        .performance {
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .perf-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .perf-card:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.15);
+        }
+
+        .perf-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .perf-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .perf-card p {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== SECTION 6: AUTONOMOUS BUSINESS ===== */
+        .autonomous-business {
+            background: var(--bg-secondary);
+        }
+
+        .business-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-top: 64px;
+            flex-wrap: wrap;
+        }
+
+        .flow-node {
+            padding: 20px 32px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition);
+            min-width: 140px;
+        }
+
+        .flow-node:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.2);
+            transform: scale(1.05);
+        }
+
+        .flow-node-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .flow-node-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .flow-connector {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            position: relative;
+        }
+
+        .flow-connector::after {
+            content: '›';
+            position: absolute;
+            right: -4px;
+            top: -10px;
+            font-size: 1.2rem;
+            color: var(--accent-2);
+        }
+
+        .business-accelerator {
+            text-align: center;
+            margin-top: 48px;
+            padding: 24px 40px;
+            background: rgba(99,102,241,0.05);
+            border: 1px solid rgba(99,102,241,0.1);
+            border-radius: var(--radius-xl);
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .business-accelerator p {
+            font-size: 0.9rem;
+            color: var(--accent-3);
+            font-weight: 500;
+        }
+
+        .business-accelerator p span {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* ===== SECTION 7: MARKETPLACE ===== */
+        .marketplace {
+            background: var(--bg-primary);
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .market-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .market-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px);
+            border-color: rgba(99,102,241,0.15);
+        }
+
+        .market-card .iconify {
+            font-size: 2rem;
+            color: var(--accent-2);
+            margin-bottom: 12px;
+        }
+
+        .market-card h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .market-card p {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== SECTION 8: ENTERPRISE ===== */
+        .enterprise {
+            background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+        }
+
+        .enterprise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .enterprise-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .enterprise-card:hover {
+            background: var(--glass-hover);
+            border-color: rgba(59,130,246,0.2);
+            transform: translateY(-4px);
+        }
+
+        .enterprise-card .iconify {
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+        }
+
+        .enterprise-card h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .enterprise-card p {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        /* ===== SECTION 9: SECURITY ===== */
+        .security {
+            background: var(--bg-primary);
+        }
+
+        .security-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            margin-top: 64px;
+        }
+
+        .security-visual {
+            position: relative;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .security-shield {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 70%);
+            border: 2px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: shieldPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(99,102,241,0.1); }
+            50% { box-shadow: 0 0 80px rgba(99,102,241,0.2); }
+        }
+
+        .security-shield .iconify {
+            font-size: 4rem;
+            color: var(--accent-1);
+        }
+
+        .security-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(99,102,241,0.1);
+            animation: ringRotate 20s linear infinite;
+        }
+
+        .security-ring-1 {
+            width: 300px;
+            height: 300px;
+        }
+
+        .security-ring-2 {
+            width: 380px;
+            height: 380px;
+            animation-direction: reverse;
+            border-style: dashed;
+        }
+
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .security-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .security-item:hover {
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.15);
+        }
+
+        .security-item .iconify {
+            font-size: 1.2rem;
+            color: var(--accent-emerald);
+            margin-top: 2px;
+        }
+
+        .security-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .security-item p {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== SECTION 10: COMMUNITY ===== */
+        .community {
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 64px;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-stars .iconify {
+            color: var(--accent-amber);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--glass-border);
+        }
+
+        .testimonial-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            font-size: 0.72rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: var(--bg-primary);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 64px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(99,102,241,0.15);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--accent-3);
+        }
+
+        .faq-question .iconify {
+            font-size: 1.2rem;
+            color: var(--text-tertiary);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question .iconify {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            padding: 0 24px 20px;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+            line-height: 1.7;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .final-cta-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+        }
+
+        .final-cta-orb-1 {
+            background: var(--accent-1);
+            top: -50%;
+            left: -10%;
+        }
+
+        .final-cta-orb-2 {
+            background: var(--accent-2);
+            bottom: -50%;
+            right: -10%;
+        }
+
+        .final-cta .section-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        .final-cta .section-subtitle {
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--glass-border);
+            padding: 80px 48px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 32px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-col h4 {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 60px auto 0;
+            padding-top: 32px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer-brand {
+            text-align: center;
+        }
+
+        .footer-brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-brand-tagline {
+            font-size: 0.78rem;
+            color: var(--accent-3);
+            margin-bottom: 12px;
+        }
+
+        .footer-brand-desc {
+            font-size: 0.78rem;
+            color: var(--text-tertiary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: white;
+            background: var(--glass-hover);
+            border-color: rgba(99,102,241,0.2);
+            transform: translateY(-2px);
+        }
+
+        .footer-copyright {
+            font-size: 0.72rem;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5,5,16,0.98);
+            backdrop-filter: blur(40px);
+            z-index: 2000;
+            padding: 80px 32px 32px;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 16px 0;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: white;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .header { padding: 0 24px; }
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .logo-tagline { display: none; }
+            .section { padding: 80px 24px; }
+            .vision-x-grid { grid-template-columns: 1fr; }
+            .os-grid { grid-template-columns: repeat(2, 1fr); }
+            .builders-grid { grid-template-columns: repeat(2, 1fr); }
+            .performance-grid { grid-template-columns: repeat(2, 1fr); }
+            .marketplace-grid { grid-template-columns: repeat(2, 1fr); }
+            .enterprise-grid { grid-template-columns: repeat(2, 1fr); }
+            .community-stats { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .security-content { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(3, 1fr); }
+            .dream-demo-body { grid-template-columns: 1fr; }
+            .dream-input { border-right: none; border-bottom: 1px solid var(--glass-border); }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 80px 20px 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-flow { gap: 8px; }
+            .flow-step { font-size: 0.72rem; padding: 4px 12px; }
+            .os-grid { grid-template-columns: 1fr; }
+            .builders-grid { grid-template-columns: 1fr; }
+            .performance-grid { grid-template-columns: 1fr; }
+            .marketplace-grid { grid-template-columns: 1fr; }
+            .enterprise-grid { grid-template-columns: 1fr; }
+            .community-stats { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .business-flow { flex-direction: column; gap: 12px; }
+            .flow-connector { width: 2px; height: 24px; transform: rotate(90deg); }
+            .header-right .header-btn:not(.accent):not(.buy) { display: none; }
+            .announcement-bar p { font-size: 0.7rem; }
+            .screen-content { grid-template-columns: 1fr; }
+            .floating-ai, .floating-deploy { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-ctas { flex-direction: column; width: 100%; }
+            .cta-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p><span>Roldley Vision X</span> — The World's First AI-Native Laptop That Builds, Deploys, and Scales Your Ideas Automatically.</p>
+        <a href="#vision-x" class="announcement-btn outline">Learn More</a>
+        <a href="#preorder" class="announcement-btn filled">Pre-Order Now</a>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <a href="#" class="logo">
+                <div class="logo-icon">R</div>
+                <span class="logo-text">ROLDLEY</span>
+                <span class="logo-tagline">Build Anything. Instantly.</span>
+            </a>
+            <nav class="nav">
+                <div class="nav-item">
+                    Products <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:laptop"></span> Roldley Vision X</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:monitor"></span> Roldley Vision Pro</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:building-2"></span> Roldley Enterprise</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:git-compare"></span> Compare Models</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:headphones"></span> Accessories</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Roldley OS <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:eye"></span> Overview</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:cpu"></span> AI Development Engine</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:bot"></span> Autonomous Builder</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:cloud"></span> Cloud Infrastructure</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:shield"></span> Security</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:puzzle"></span> Integrations</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Features <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:sparkles"></span> Dream-to-App Creation</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:code-2"></span> AI Coding Assistant</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:database"></span> Auto Database Builder</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:rocket"></span> One-Click Deployment</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:palette"></span> AI Design Studio</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:briefcase"></span> Business Builder</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:flask-conical"></span> Research Engine</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:lightbulb"></span> Innovation Hub</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Solutions <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:user"></span> Developers</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:rocket"></span> Entrepreneurs</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:zap"></span> Startups</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:building-2"></span> Enterprises</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:graduation-cap"></span> Students</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:microscope"></span> Researchers</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Developers <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:book-open"></span> Documentation</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:code"></span> APIs</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:package"></span> SDKs</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:github"></span> GitHub</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:users"></span> Developer Community</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    Company <span class="chevron">▾</span>
+                    <div class="dropdown">
+                        <a href="#"><span class="iconify" data-icon="lucide:info"></span> About Roldley</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:users-2"></span> Leadership</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:briefcase"></span> Careers</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:newspaper"></span> Press</a>
+                        <a href="#"><span class="iconify" data-icon="lucide:handshake"></span> Partners</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="header-right">
+            <button class="header-btn ghost"><span class="iconify" data-icon="lucide:search"></span></button>
+            <button class="header-btn glass">Sign In</button>
+            <a href="#preorder" class="header-btn accent" id="preorder">Pre-Order</a>
+            <a href="#buy" class="header-btn buy" id="buy">Buy Now</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span class="iconify" data-icon="lucide:menu"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <span class="iconify" data-icon="lucide:x"></span>
+        </button>
+        <a href="#">Products</a>
+        <a href="#">Roldley OS</a>
+        <a href="#">Features</a>
+        <a href="#">Solutions</a>
+        <a href="#">Developers</a>
+        <a href="#">Community</a>
+        <a href="#">Support</a>
+        <a href="#">Company</a>
+        <a href="#">Sign In</a>
+        <a href="#">Pre-Order</a>
+        <a href="#">Buy Now</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Now Accepting Pre-Orders
+            </div>
+            <h1>
+                The First Laptop That<br>
+                <span class="gradient-text">Builds What You Imagine</span>
+            </h1>
+            <p class="hero-sub">
+                Describe your vision. Roldley transforms ideas into real software, businesses, designs, and innovations using autonomous artificial intelligence built directly into the operating system.
+            </p>
+            <div class="hero-flow">
+                <span class="flow-step">You Describe It</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">It Designs</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">It Develops</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">It Deploys</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">It Scales</span>
+            </div>
+            <div class="hero-ctas">
+                <a href="#preorder" class="cta-btn primary">
+                    <span class="iconify" data-icon="lucide:rocket"></span> Pre-Order Now
+                </a>
+                <a href="#demo" class="cta-btn secondary">
+                    <span class="iconify" data-icon="lucide:play-circle"></span> Watch Demo
+                </a>
+                <a href="#os" class="cta-btn secondary">
+                    <span class="iconify" data-icon="lucide:cpu"></span> Explore Roldley OS
+                </a>
+            </div>
+            <div class="hero-visual">
+                <div class="laptop-frame">
+                    <div class="laptop-notch"></div>
+                    <div class="laptop-screen">
+                        <div class="screen-content">
+                            <div class="screen-panel">
+                                <div class="screen-panel-label">AI Code Engine</div>
+                                <div class="screen-code">
+                                    <span class="keyword">async</span> <span class="function">createApp</span>() {<br>
+                                    &nbsp;&nbsp;<span class="keyword">const</span> app = <span class="keyword">await</span><br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">roldley</span>.<span class="function">build</span>(<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"farming platform"</span><br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;);<br>
+                                    &nbsp;&nbsp;<span class="keyword">return</span> app.<span class="function">deploy</span>();<br>
+                                    }
+                                </div>
+                            </div>
+                            <div class="screen-panel">
+                                <div class="screen-panel-label">Build Progress</div>
+                                <div class="screen-bar"></div>
+                                <div class="screen-bar"></div>
+                                <div class="screen-bar"></div>
+                                <div class="screen-line short"></div>
+                                <div class="screen-line medium"></div>
+                                <div class="screen-status">
+                                    <div class="status-dot green"></div>
+                                    <div class="status-dot blue"></div>
+                                    <div class="status-dot purple"></div>
+                                </div>
+                            </div>
+                            <div class="screen-panel">
+                                <div class="screen-panel-label">Deployment</div>
+                                <div class="screen-deploy">
+                                    <div class="deploy-row">
+                                        <div class="deploy-icon" style="background:rgba(16,185,129,0.3)"></div>
+                                        <span class="deploy-text">Frontend ✓</span>
+                                    </div>
+                                    <div class="deploy-row">
+                                        <div class="deploy-icon" style="background:rgba(59,130,246,0.3)"></div>
+                                        <span class="deploy-text">Backend ✓</span>
+                                    </div>
+                                    <div class="deploy-row">
+                                        <div class="deploy-icon" style="background:rgba(139,92,246,0.3)"></div>
+                                        <span class="deploy-text">Database ✓</span>
+                                    </div>
+                                    <div class="deploy-row">
+                                        <div class="deploy-icon" style="background:rgba(245,158,11,0.3)"></div>
+                                        <span class="deploy-text">APIs ✓</span>
+                                    </div>
+                                    <div class="deploy-row">
+                                        <div class="deploy-icon" style="background:rgba(6,182,212,0.3)"></div>
+                                        <span class="deploy-text">Live ✓</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="laptop-base"></div>
+                </div>
+                <div class="floating-ai">
+                    <div class="floating-ai-label">Roldley AI</div>
+                    <div class="floating-ai-text">Building your app...</div>
+                </div>
+                <div class="floating-deploy">
+                    <div class="floating-deploy-label">Deployed</div>
+                    <div class="floating-deploy-text">Live in 12 regions ✓</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: MEET VISION X -->
+    <section class="section vision-x" id="vision-x">
+        <div class="section-container">
+            <div class="reveal">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:laptop"></span> Vision X
+                </span>
+                <h2 class="section-title">Meet Roldley Vision X</h2>
+                <p class="section-subtitle">World's First Autonomous Creation Computer. Unlike traditional laptops that require coding, configuration, and deployment, Roldley helps users transform ideas into reality automatically.</p>
+            </div>
+            <div class="vision-x-grid">
+                <div class="vision-x-visual reveal">
+                    <div class="vision-x-laptop">
+                        <div class="laptop-3d">
+                            <span class="iconify" data-icon="lucide:laptop"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="capability-list reveal">
+                    <div class="capability-item">
+                        <div class="capability-icon purple"><span class="iconify" data-icon="lucide:app-window"></span></div>
+                        <div class="capability-text"><h4>Build Applications</h4><p>Full-stack apps from natural language descriptions</p></div>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon cyan"><span class="iconify" data-icon="lucide:globe"></span></div>
+                        <div class="capability-text"><h4>Create Websites</h4><p>Professional sites with stunning design automatically</p></div>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon emerald"><span class="iconify" data-icon="lucide:database"></span></div>
+                        <div class="capability-text"><h4>Design Databases</h4><p>Intelligent data architecture built autonomously</p></div>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon blue"><span class="iconify" data-icon="lucide:layout"></span></div>
+                        <div class="capability-text"><h4>Generate Interfaces</h4><p>Beautiful UI/UX generated from your vision</p></div>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon rose"><span class="iconify" data-icon="lucide:rocket"></span></div>
+                        <div class="capability-text"><h4>Deploy Globally</h4><p>One-click deployment to worldwide infrastructure</p></div>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon amber"><span class="iconify" data-icon="lucide:rocket"></span></div>
+                        <div class="capability-text"><h4>Launch Startups</h4><p>From idea to revenue-generating business</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DREAM-TO-APP -->
+    <section class="section dream-to-app" id="demo">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:sparkles"></span> Dream-to-App
+                </span>
+                <h2 class="section-title">Describe It. Watch It Come Alive.</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Type what you want to build. Roldley creates it—frontend, backend, database, APIs, deployment—all automatically.</p>
+            </div>
+            <div class="dream-demo reveal">
+                <div class="dream-demo-header">
+                    <div class="demo-dot red"></div>
+                    <div class="demo-dot yellow"></div>
+                    <div class="demo-dot green"></div>
+                    <span class="demo-title">Roldley OS — Autonomous Builder</span>
+                </div>
+                <div class="dream-demo-body">
+                    <div class="dream-input">
+                        <div class="dream-input-label">Your Vision</div>
+                        <div class="dream-prompt-box">
+                            <p class="dream-prompt-text">Build a climate-smart farming platform that helps farmers track weather, optimize irrigation, and predict crop yields.<span class="dream-prompt-cursor"></span></p>
+                        </div>
+                        <div style="margin-top:20px;">
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <span style="padding:4px 12px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.15);border-radius:12px;font-size:0.72rem;color:var(--accent-3);">Agriculture</span>
+                                <span style="padding:4px 12px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.15);border-radius:12px;font-size:0.72rem;color:var(--accent-cyan);">Web App</span>
+                                <span style="padding:4px 12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.15);border-radius:12px;font-size:0.72rem;color:var(--accent-emerald);">AI-Powered</span>
+                                <span style="padding:4px 12px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.15);border-radius:12px;font-size:0.72rem;color:var(--accent-amber);">Mobile</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dream-output">
+                        <div class="dream-output-label">Roldley Builds Automatically</div>
+                        <div class="dream-steps">
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Creates frontend with responsive design</span>
+                            </div>
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Builds backend with API endpoints</span>
+                            </div>
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Designs database schema & models</span>
+                            </div>
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Creates REST & GraphQL APIs</span>
+                            </div>
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Deploys to global CDN</span>
+                            </div>
+                            <div class="dream-step">
+                                <span class="iconify check" data-icon="lucide:check-circle-2"></span>
+                                <span>Publishes to app stores</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ROLDLEY OS -->
+    <section class="section roldley-os" id="os">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:cpu"></span> Roldley OS
+                </span>
+                <h2 class="section-title">Intelligence Embedded Into Every Action</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Six AI engines working together to transform your ideas into reality, automatically.</p>
+            </div>
+            <div class="os-grid">
+                <div class="os-card reveal">
+                    <div class="os-card-icon g1"><span class="iconify" data-icon="lucide:code-2"></span></div>
+                    <h3>AI Development Engine</h3>
+                    <p>Builds complete applications from natural language. Generates frontend, backend, APIs, and database architectures autonomously.</p>
+                </div>
+                <div class="os-card reveal">
+                    <div class="os-card-icon g2"><span class="iconify" data-icon="lucide:palette"></span></div>
+                    <h3>AI Design Studio</h3>
+                    <p>Creates professional interfaces, logos, brand identities, and marketing materials automatically. Pixel-perfect every time.</p>
+                </div>
+                <div class="os-card reveal">
+                    <div class="os-card-icon g3"><span class="iconify" data-icon="lucide:briefcase"></span></div>
+                    <h3>AI Business Builder</h3>
+                    <p>Launches startups with business plans, financial models, pitch decks, and market research generated in minutes.</p>
+                </div>
+                <div class="os-card reveal">
+                    <div class="os-card-icon g4"><span class="iconify" data-icon="lucide:flask-conical"></span></div>
+                    <h3>AI Research Assistant</h3>
+                    <p>Accelerates innovation with literature reviews, hypothesis generation, experiment design, and patent discovery.</p>
+                </div>
+                <div class="os-card reveal">
+                    <div class="os-card-icon g5"><span class="iconify" data-icon="lucide:shield-check"></span></div>
+                    <h3>AI Security Engine</h3>
+                    <p>Protects projects with real-time threat detection, vulnerability scanning, and self-healing security protocols.</p>
+                </div>
+                <div class="os-card reveal">
+                    <div class="os-card-icon g6"><span class="iconify" data-icon="lucide:cloud"></span></div>
+                    <h3>AI Cloud Manager</h3>
+                    <p>Deploys globally with automatic scaling, load balancing, and infrastructure optimization across all major providers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DESIGNED FOR BUILDERS -->
+    <section class="section builders">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:users"></span> For Builders
+                </span>
+                <h2 class="section-title">Designed for Builders</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Whether you're launching a startup or leading an enterprise, Roldley amplifies your potential.</p>
+            </div>
+            <div class="builders-grid">
+                <div class="builder-card reveal">
+                    <div class="builder-card-icon"><span class="iconify" data-icon="lucide:rocket" style="color:var(--accent-1)"></span></div>
+                    <h4>Entrepreneurs</h4>
+                    <p>Launch businesses faster with AI-powered planning and execution</p>
+                </div>
+                <div class="builder-card reveal">
+                    <div class="builder-card-icon"><span class="iconify" data-icon="lucide:code-2" style="color:var(--accent-cyan)"></span></div>
+                    <h4>Developers</h4>
+                    <p>Build more efficiently with AI pair programming and auto-generation</p>
+                </div>
+                <div class="builder-card reveal">
+                    <div class="builder-card-icon"><span class="iconify" data-icon="lucide:graduation-cap" style="color:var(--accent-emerald)"></span></div>
+                    <h4>Students</h4>
+                    <p>Create projects effortlessly with intelligent guidance and tutoring</p>
+                </div>
+                <div class="builder-card reveal">
+                    <div class="builder-card-icon"><span class="iconify" data-icon="lucide:microscope" style="color:var(--accent-rose)"></span></div>
+                    <h4>Researchers</h4>
+                    <p>Accelerate discovery with AI-powered research and analysis</p>
+                </div>
+                <div class="builder-card reveal">
+                    <div class="builder-card-icon"><span class="iconify" data-icon="lucide:building-2" style="color:var(--accent-amber)"></span></div>
+                    <h4>Enterprises</h4>
+                    <p>Transform operations with autonomous development at scale</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PERFORMANCE -->
+    <section class="section performance">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:zap"></span> Performance
+                </span>
+                <h2 class="section-title">Built for the Next Century</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Revolutionary hardware designed to power autonomous AI creation.</p>
+            </div>
+            <div class="performance-grid">
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:cpu" style="color:var(--accent-1)"></span></div>
+                    <h4>Ultra-Fast AI Processor</h4>
+                    <p>Custom-designed neural processing unit with 128 TOPS performance for real-time AI inference</p>
+                </div>
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:brain" style="color:var(--accent-2)"></span></div>
+                    <h4>Neural Acceleration Engine</h4>
+                    <p>Dedicated hardware accelerator for deep learning, NLP, and generative AI workloads</p>
+                </div>
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:battery-charging" style="color:var(--accent-emerald)"></span></div>
+                    <h4>Multi-Day Battery Life</h4>
+                    <p>Up to 72 hours of continuous operation with intelligent power management</p>
+                </div>
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:atom" style="color:var(--accent-cyan)"></span></div>
+                    <h4>Quantum-Ready Architecture</h4>
+                    <p>Built-in quantum computing interface for next-generation processing</p>
+                </div>
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:hard-drive" style="color:var(--accent-amber)"></span></div>
+                    <h4>High-Speed Memory</h4>
+                    <p>Unified 256GB memory architecture with 800GB/s bandwidth</p>
+                </div>
+                <div class="perf-card reveal">
+                    <div class="perf-card-icon"><span class="iconify" data-icon="lucide:shield" style="color:var(--accent-rose)"></span></div>
+                    <h4>Enterprise-Grade Security</h4>
+                    <p>Hardware-level encryption, biometric authentication, and secure enclaves</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: AUTONOMOUS BUSINESS -->
+    <section class="section autonomous-business">
+        <div class="section-container" style="text-align:center;">
+            <div class="reveal">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:briefcase"></span> Business Builder
+                </span>
+                <h2 class="section-title">Autonomous Business Creation</h2>
+                <p class="section-subtitle" style="margin:0 auto;">From idea to revenue—AI accelerates every step of building a business.</p>
+            </div>
+            <div class="business-flow reveal">
+                <div class="flow-node">
+                    <div class="flow-node-icon">💡</div>
+                    <div class="flow-node-label">Idea</div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="flow-node-icon"> 🔧</div>
+                    <div class="flow-node-label">Prototype</div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="flow-node-icon">📦</div>
+                    <div class="flow-node-label">Product</div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="flow-node-icon">👥</div>
+                    <div class="flow-node-label">Customers</div>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="flow-node-icon">💰</div>
+                    <div class="flow-node-label">Revenue</div>
+                </div>
+            </div>
+            <div class="business-accelerator reveal">
+                <p>All accelerated through <span>Roldley AI</span> — from concept to profitable business in hours, not months.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: MARKETPLACE -->
+    <section class="section marketplace">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:store"></span> Marketplace
+                </span>
+                <h2 class="section-title">Innovation Marketplace</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Publish, sell, share, and discover—powered by the global Roldley community.</p>
+            </div>
+            <div class="marketplace-grid">
+                <div class="market-card reveal">
+                    <span class="iconify" data-icon="lucide:upload-cloud"></span>
+                    <h4>Publish Apps</h4>
+                    <p>Share your creations with the world</p>
+                </div>
+                <div class="market-card reveal">
+                    <span class="iconify" data-icon="lucide:shopping-bag"></span>
+                    <h4>Sell Software</h4>
+                    <p>Monetize your applications and tools</p>
+                </div>
+                <div class="market-card reveal">
+                    <span class="iconify" data-icon="lucide:layout-template"></span>
+                    <h4>Share Templates</h4>
+                    <p>Reusable blueprints for common projects</p>
+                </div>
+                <div class="market-card reveal">
+                    <span class="iconify" data-icon="lucide:compass"></span>
+                    <h4>Discover</h4>
+                    <p>Find innovations from other builders</p>
+                </div>
+                <div class="market-card reveal">
+                    <span class="iconify" data-icon="lucide:users"></span>
+                    <h4>Collaborate</h4>
+                    <p>Build together with global teams</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: ENTERPRISE -->
+    <section class="section enterprise">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:building-2"></span> Enterprise
+                </span>
+                <h2 class="section-title">Enterprise Solutions</h2>
+                <p class="section-subtitle" style="margin:0 auto;">For organizations seeking autonomous software development at scale.</p>
+            </div>
+            <div class="enterprise-grid">
+                <div class="enterprise-card reveal">
+                    <span class="iconify" data-icon="lucide:brain"></span>
+                    <h4>Internal AI Systems</h4>
+                    <p>Deploy private AI assistants and autonomous agents across your organization with full control and customization.</p>
+                </div>
+                <div class="enterprise-card reveal">
+                    <span class="iconify" data-icon="lucide:bot"></span>
+                    <h4>Autonomous Development</h4>
+                    <p>Software creation pipelines that operate independently, from requirements to deployment, with human oversight.</p>
+                </div>
+                <div class="enterprise-card reveal">
+                    <span class="iconify" data-icon="lucide:cloud"></span>
+                    <h4>Private Cloud Infrastructure</h4>
+                    <p>On-premise and hybrid deployments with enterprise-grade security, compliance, and data sovereignty.</p>
+                </div>
+                <div class="enterprise-card reveal">
+                    <span class="iconify" data-icon="lucide:rocket"></span>
+                    <h4>Enterprise Deployment</h4>
+                    <p>Scale from prototype to planet-wide deployment with automatic load balancing and zero-downtime updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: SECURITY -->
+    <section class="section security">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:shield-check"></span> Security
+                </span>
+                <h2 class="section-title">Security Without Compromise</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Every layer of Roldley is built with security at its core.</p>
+            </div>
+            <div class="security-content">
+                <div class="security-visual reveal">
+                    <div class="security-ring security-ring-1"></div>
+                    <div class="security-ring security-ring-2"></div>
+                    <div class="security-shield">
+                        <span class="iconify" data-icon="lucide:shield-check"></span>
+                    </div>
+                </div>
+                <div class="security-features reveal">
+                    <div class="security-item">
+                        <span class="iconify" data-icon="lucide:lock"></span>
+                        <div>
+                            <h4>End-to-End Encryption</h4>
+                            <p>All data encrypted at rest and in transit with military-grade AES-256 encryption</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <span class="iconify" data-icon="lucide:fingerprint"></span>
+                        <div>
+                            <h4>Biometric Authentication</h4>
+                            <p>Multi-factor biometric verification including fingerprint, face, and voice recognition</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <span class="iconify" data-icon="lucide:scan-eye"></span>
+                        <div>
+                            <h4>AI Threat Detection</h4>
+                            <p>Real-time monitoring with predictive threat analysis and automatic response</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <span class="iconify" data-icon="lucide:cloud"></span>
+                        <div>
+                            <h4>Private Cloud Environments</h4>
+                            <p>Isolated compute environments with dedicated resources and zero shared infrastructure</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <span class="iconify" data-icon="lucide:git-shield"></span>
+                        <div>
+                            <h4>Secure Development Lifecycle</h4>
+                            <p>Every line of code scanned, verified, and protected from creation to deployment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: COMMUNITY -->
+    <section class="section community">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:globe"></span> Community
+                </span>
+                <h2 class="section-title">Building the Future Together</h2>
+                <p class="section-subtitle" style="margin:0 auto;">A global community of creators, innovators, and visionaries.</p>
+            </div>
+            <div class="community-stats">
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-target="250000">0</div>
+                    <div class="stat-label">Developers</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-target="180000">0</div>
+                    <div class="stat-label">Builders</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-target="95000">0</div>
+                    <div class="stat-label">Researchers</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-target="320000">0</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-target="45000">0</div>
+                    <div class="stat-label">Startups</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:message-circle"></span> Testimonials
+                </span>
+                <h2 class="section-title">Built for Visionaries</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"Roldley turned my startup idea into a working product in 4 hours. What would have taken months of development was done before lunch. This is the future of building."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev1/80/80.jpg" alt="Sarah Chen" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Sarah Chen</div>
+                            <div class="testimonial-role">Founder & CEO, AgriTech AI</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"As a developer, I was skeptical. But the AI pair programmer is extraordinary—it anticipates what I need and writes production-ready code. My productivity has tripled."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev2/80/80.jpg" alt="Marcus Rivera" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Marcus Rivera</div>
+                            <div class="testimonial-role">Senior Engineer, Quantum Labs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"I built my thesis research platform in an afternoon. Roldley's research assistant found connections I would have missed. It's like having a brilliant co-researcher."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev3/80/80.jpg" alt="Aisha Patel" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Aisha Patel</div>
+                            <div class="testimonial-role">PhD Researcher, MIT</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"Our enterprise deployment has transformed how we build internal tools. What used to take a quarter now takes a week. The ROI has been extraordinary."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev4/80/80.jpg" alt="James Okonkwo" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">James Okonkwo</div>
+                            <div class="testimonial-role">CTO, GlobalFinance Corp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"I launched my farming platform from my dorm room. Roldley handled everything—from design to deployment. Now I'm serving 5,000 farmers across three countries."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev5/80/80.jpg" alt="Emily Zhao" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Emily Zhao</div>
+                            <div class="testimonial-role">Student Entrepreneur, Stanford</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                        <span class="iconify" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="testimonial-text">"The autonomous startup launch engine is unreal. I described my SaaS idea, and Roldley built the product, landing page, and payment system—all before dinner."</p>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/roldley-dev6/80/80.jpg" alt="David Kim" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">David Kim</div>
+                            <div class="testimonial-role">Serial Entrepreneur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq">
+        <div class="section-container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label">
+                    <span class="iconify" data-icon="lucide:help-circle"></span> FAQ
+                </span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What makes Roldley different from traditional laptops?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Roldley is the world's first Autonomous Creation Computer. Unlike traditional laptops that wait for your instructions, Roldley actively builds, deploys, and scales your ideas using AI built directly into the operating system. It's not just a tool—it's a creative partner.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does Dream-to-App creation work?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Simply describe what you want to build in natural language. Roldley's AI engines analyze your description, architect the solution, generate frontend and backend code, design the database, create APIs, and deploy everything automatically. You go from idea to live product in minutes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I deploy projects automatically?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! One-click deployment is built into Roldley OS. Your projects can be deployed to global CDN, major cloud providers, or private infrastructure instantly. Auto-scaling, SSL, domain configuration, and CI/CD pipelines are all handled automatically.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Does Roldley work offline?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Roldley's core AI engines run locally on the device, so you can build and create without an internet connection. Cloud features like deployment and collaboration require connectivity, but the creative process never stops.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can enterprises use private deployments?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Roldley Enterprise supports on-premise, hybrid, and private cloud deployments with full data sovereignty, compliance frameworks, and dedicated infrastructure. Your code and data never leave your environment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Which programming languages are supported?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Roldley supports all major programming languages including JavaScript, TypeScript, Python, Rust, Go, Java, C++, Swift, Kotlin, and more. The AI can translate between languages and generate code in whatever stack your project requires.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What cloud providers are supported?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Roldley integrates with AWS, Google Cloud, Azure, DigitalOcean, Vercel, Cloudflare, and more. The AI Cloud Manager automatically selects the optimal provider based on your project's needs, or you can specify your preferred platform.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is Roldley secure?
+                        <span class="iconify" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Security is foundational to Roldley. Every system features end-to-end encryption, biometric authentication, AI-powered threat detection, secure enclaves, and a hardened development lifecycle. Enterprise deployments include additional compliance and audit capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section final-cta">
+        <div class="final-cta-bg">
+            <div class="final-cta-orb final-cta-orb-1"></div>
+            <div class="final-cta-orb final-cta-orb-2"></div>
+        </div>
+        <div class="section-container">
+            <div class="reveal">
+                <span class="section-label" style="display:block;text-align:center;margin-bottom:24px;">
+                    <span class="iconify" data-icon="lucide:sparkles"></span> The Future is Here
+                </span>
+                <h2 class="section-title" style="text-align:center;">
+                    Stop Using Computers That<br>
+                    <span class="gradient-text">Wait For Instructions</span>
+                </h2>
+                <p class="section-subtitle" style="text-align:center;margin:0 auto 40px;">
+                    Start using one that creates with you. Roldley Vision X is the autonomous creation computer that transforms imagination into reality.
+                </p>
+                <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                    <a href="#preorder" class="cta-btn primary">
+                        <span class="iconify" data-icon="lucide:shopping-bag"></span> Buy Roldley Vision X
+                    </a>
+                    <a href="#os" class="cta-btn secondary">
+                        <span class="iconify" data-icon="lucide:cpu"></span> Explore Roldley OS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="#">Vision X</a>
+                <a href="#">Vision Pro</a>
+                <a href="#">Enterprise</a>
+                <a href="#">Compare Models</a>
+                <a href="#">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a href="#">Roldley OS</a>
+                <a href="#">AI Development</a>
+                <a href="#">Cloud</a>
+                <a href="#">Marketplace</a>
+                <a href="#">Integrations</a>
+            </div>
+            <div class="footer-col">
+                <h4>Developers</h4>
+                <a href="#">Documentation</a>
+                <a href="#">APIs</a>
+                <a href="#">SDKs</a>
+                <a href="#">Open Source</a>
+                <a href="#">GitHub</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">News</a>
+                <a href="#">Press</a>
+                <a href="#">Investors</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Blog</a>
+                <a href="#">Tutorials</a>
+                <a href="#">Academy</a>
+                <a href="#">Community</a>
+                <a href="#">Events</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Warranty</a>
+                <a href="#">Repairs</a>
+                <a href="#">Contact</a>
+                <a href="#">Status</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-brand">
+                <div class="footer-brand-name">ROLDLEY</div>
+                <div class="footer-brand-tagline">The Autonomous Creation Computer</div>
+                <p class="footer-brand-desc">Transforming ideas into reality through artificial intelligence, innovation, and limitless possibility.</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:github"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="ic:baseline-discord"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:youtube"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:twitter"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:instagram"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:linkedin"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:facebook"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:book-open"></span></a>
+                <a href="#" class="social-link"><span class="iconify" data-icon="lucide:message-circle"></span></a>
+            </div>
+            <p class="footer-copyright">© 2026 Roldley Technologies. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== FAQ ACCORDION =====
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all
+                faqItems.forEach(i => i.classList.remove('active'));
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    if (target) {
+                        animateCounter(el, target);
+                        counterObserver.unobserve(el);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => counterObserver.observe(el));
+
+        function animateCounter(el, target) {
+            const duration = 2000;
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+                const current = Math.floor(eased * target);
+
+                if (current >= 1000) {
+                    el.textContent = (current / 1000).toFixed(current >= 10000 ? 0 : 1) + 'K+';
+                } else {
+                    el.textContent = current.toLocaleString() + '+';
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    if (target >= 1000) {
+                        el.textContent = (target / 1000) + 'K+';
+                    } else {
+                        el.textContent = target.toLocaleString() + '+';
+                    }
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.querySelector('.header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+            } else {
+                header.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== DREAM STEPS RE-ANIMATION =====
+        const dreamDemo = document.querySelector('.dream-demo');
+        if (dreamDemo) {
+            const dreamObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const steps = dreamDemo.querySelectorAll('.dream-step');
+                        steps.forEach(step => {
+                            step.style.animation = 'none';
+                            step.offsetHeight; // trigger reflow
+                            step.style.animation = '';
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            dreamObserver.observe(dreamDemo);
+        }
+
+        // ===== PARALLAX ORB EFFECT =====
+        const heroOrbs = document.querySelectorAll('.hero-orb');
+
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            heroOrbs.forEach((orb, i) => {
+                const speed = (i + 1) * 8;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // ===== TYPING EFFECT FOR HERO =====
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                heroTitle.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // ===== PRE-ORDER BUTTON PULSE =====
+        const preorderBtns = document.querySelectorAll('.header-btn.accent');
+        preorderBtns.forEach(btn => {
+            setInterval(() => {
+                btn.style.boxShadow = '0 0 30px rgba(99, 102, 241, 0.5)';
+                setTimeout(() => {
+                    btn.style.boxShadow = '0 0 20px rgba(99, 102, 241, 0.3)';
+                }, 1000);
+            }, 3000);
+        });
+
+        // ===== CURSOR BLINK RESTART =====
+        const cursor = document.querySelector('.dream-prompt-cursor');
+        if (cursor) {
+            setInterval(() => {
+                cursor.style.animation = 'none';
+                cursor.offsetHeight;
+                cursor.style.animation = 'blink 1s step-end infinite';
+            }, 5000);
+        }
+
+        console.log('%c🚀 Roldley Vision X', 'font-size: 24px; font-weight: bold; color: #6366f1;');
+        console.log('%cThe Autonomous Creation Computer', 'font-size: 14px; color: #a78bfa;');
+        console.log('%cBuild Anything. Instantly.', 'font-size: 12px; color: rgba(255,255,255,0.5);');
+    </script>
+</body>
+</html>
